@@ -12,7 +12,7 @@ CREATE COMPUTE MODULE CI_CD_Compute
 
         -- Welcome message
         SET OutputRoot.JSON.Data.message =
-            'Hello! Welcome to IBM App Connect Enterprise';
+            'Hello....! Welcome to IBM App Connect Enterprise';
 
         -- Application details
         SET OutputRoot.JSON.Data.application.name =
