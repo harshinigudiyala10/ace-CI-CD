@@ -16,7 +16,7 @@ CREATE COMPUTE MODULE CI_CD_Compute
 
         -- Application details
         SET OutputRoot.JSON.Data.application.name =
-            'ACE CI/CD Automation';
+            'IBM ACE CI/CD Automation';
 
         SET OutputRoot.JSON.Data.application.version =
             '1.0.0';
