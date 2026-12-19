@@ -62,7 +62,7 @@ pipeline {
                         if curl -sf -X POST \
                           -H "Content-Type: application/json" \
                           -d '{"hello":"ace"}' \
-                          http://localhost:7800/ace_cicd_service; then
+                          http://localhost:7800/cicd_app; then
 
                             echo "Smoke test passed"
                             exit 0
