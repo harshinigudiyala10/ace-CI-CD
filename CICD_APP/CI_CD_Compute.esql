@@ -1,23 +1,71 @@
-
-
 CREATE COMPUTE MODULE CI_CD_Compute
-	CREATE FUNCTION Main() RETURNS BOOLEAN
-	BEGIN
-		SET OutputRoot.JSON.Data.response='HELLO...........!';
-		RETURN TRUE;
-	END;
 
-	CREATE PROCEDURE CopyMessageHeaders() BEGIN
-		DECLARE I INTEGER 1;
-		DECLARE J INTEGER;
-		SET J = CARDINALITY(InputRoot.*[]);
-		WHILE I < J DO
-			SET OutputRoot.*[I] = InputRoot.*[I];
-			SET I = I + 1;
-		END WHILE;
-	END;
+    CREATE FUNCTION Main() RETURNS BOOLEAN
+    BEGIN
 
-	CREATE PROCEDURE CopyEntireMessage() BEGIN
-		SET OutputRoot = InputRoot;
-	END;
+        -- Create JSON response
+        CREATE FIELD OutputRoot.JSON.Data;
+
+        -- Application information
+        SET OutputRoot.JSON.Data.status = 'SUCCESS';
+        SET OutputRoot.JSON.Data.statusCode = 200;
+
+        -- Welcome message
+        SET OutputRoot.JSON.Data.message =
+            'Hello! Welcome to IBM App Connect Enterprise';
+
+        -- Application details
+        SET OutputRoot.JSON.Data.application.name =
+            'ACE CI/CD Automation';
+
+        SET OutputRoot.JSON.Data.application.version =
+            '1.0.0';
+
+        SET OutputRoot.JSON.Data.application.environment =
+            'Development';
+
+        -- Deployment information
+        SET OutputRoot.JSON.Data.deployment.platform =
+            'AWS EC2';
+
+        SET OutputRoot.JSON.Data.deployment.container =
+            'Docker';
+
+        SET OutputRoot.JSON.Data.deployment.pipeline =
+            'Jenkins CI/CD';
+
+        -- Additional information
+        SET OutputRoot.JSON.Data.description =
+            'IBM ACE application successfully deployed using Jenkins and Docker';
+
+        SET OutputRoot.JSON.Data.timestamp =
+            CAST(CURRENT_TIMESTAMP AS CHARACTER
+                 FORMAT 'yyyy-MM-dd HH:mm:ss');
+
+        -- HTTP response status
+        SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 200;
+
+        RETURN TRUE;
+
+    END;
+
+    CREATE PROCEDURE CopyMessageHeaders()
+    BEGIN
+        DECLARE I INTEGER 1;
+        DECLARE J INTEGER;
+
+        SET J = CARDINALITY(InputRoot.*[]);
+
+        WHILE I < J DO
+            SET OutputRoot.*[I] = InputRoot.*[I];
+            SET I = I + 1;
+        END WHILE;
+
+    END;
+
+    CREATE PROCEDURE CopyEntireMessage()
+    BEGIN
+        SET OutputRoot = InputRoot;
+    END;
+
 END MODULE;
