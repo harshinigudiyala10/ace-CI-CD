@@ -3,11 +3,11 @@
 FROM ace-base:12
 
 # Copy the Toolkit project into the image
-COPY --chown=aceuser:mqbrkrs ace_cicd_poc /tmp/src/ace_cicd_poc
+COPY --chown=aceuser:mqbrkrs ace-CI-CD /tmp/src/ace-CI-CD
 
 # Build the BAR and deploy it into the server work directory
 RUN bash -c ". /opt/ibm/ace-12/server/bin/mqsiprofile \
- && ibmint package --input-path /tmp/src --output-bar-file /home/aceuser/ace_cicd_poc.bar --project ace_cicd_poc \
+ && ibmint package --input-path /tmp/src --output-bar-file /home/aceuser/ace-CI-CD.bar --project ace-CI-CD \
  && ibmint deploy --input-bar-file /home/aceuser/ace_cicd_poc.bar --output-work-directory /home/aceuser/ace-server"
 
 # 7800 = HTTP flows, 7600 = admin web UI
